@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Mesajım Var... ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6e6; /* Romantik pembe arka plan */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Ana Kapsayıcı Tasarımı (Kart ve Fotoğraf Yan Yana) */
+        .main-container {
+            display: block;
+            margin: auto;
+            max-width: 950px;
+            width: 100%;
+        }
+
+        /* CSS Grid yerine WeasyPrint/Normal tarayıcı uyumlu tablo düzeni mantığı */
+        .content-table {
+            display: table;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 20px;
+        }
+
+        .content-row {
+            display: table-row;
+        }
+
+        /* Romantik Kart Alanı (Sol Taraf) */
+        .proposal-card {
+            display: table-cell;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #ffb3b3;
+            vertical-align: middle;
+            width: 55%;
+            text-align: center;
+        }
+
+        /* Fotoğraf Alanı (Sağ Taraf) */
+        .photo-card {
+            display: table-cell;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #ffb3b3;
+            vertical-align: middle;
+            width: 45%;
+            text-align: center;
+        }
+
+        /* Büyük Fontlu Başlıklar ve Yazılar */
+        h1 {
+            color: #ff4d6d;
+            font-size: 38px; /* Yazılar büyütüldü */
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        p.subtitle {
+            color: #4a4a4a;
+            font-size: 24px; /* Yazılar büyütüldü */
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Upuzun ve Etkileyici Romantik Şiir */
+        .romantic-poem {
+            font-style: italic;
+            color: #ff2a51;
+            font-size: 18px; /* Şiir fontu büyütüldü */
+            margin-top: 25px;
+            border-top: 2px dashed #ffb3b3;
+            padding-top: 20px;
+            line-height: 1.6;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .heart-icon {
+            font-size: 65px;
+            color: #ff4d6d;
+            animation: pulse 1s infinite alternate;
+            margin-bottom: 15px;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        /* Buton Alanı */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 20px;
+            min-height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 22px; /* Buton yazıları büyütüldü */
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #no-btn {
+            background-color: #cccccc;
+            color: #555555;
+            transition: all 0.1s ease;
+            white-space: nowrap;
+        }
+
+        /* Sağ Taraftaki Fotoğraf ve Ok Düzenlemeleri */
+        .couple-img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 15px;
+            border: 4px solid #ff4d6d;
+            margin: 15px 0;
+        }
+
+        .arrow-text {
+            font-size: 28px; /* Oklar ve BİZ yazısı büyütüldü */
+            color: #ff4d6d;
+            font-weight: bold;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Gizli Jump Scare Alanı */
+        #jumpscare-container {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            z-index: 9999;
+        }
+
+        #scary-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: shake 0.1s infinite; 
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="content-table">
+            <div class="content-row">
+                
+                <div class="proposal-card">
+                    <div class="heart-icon">❤️</div>
+                    <h1>Seni Çok Seviyorum Aşkım!</h1>
+                    <p class="subtitle">Benimle sevgili olur musun? 🥰</p>
+                    
+                    <div class="btn-container">
+                        <button id="yes-btn" onclick="triggerJumpscare()">EVET! 💍</button>
+                        <button id="no-btn" onmouseover="escapeButton()" onclick="escapeButton()" ontouchstart="escapeButton()">HAYIR 💔</button>
+                    </div>
+
+                    <div class="romantic-poem">
+                        Gözlerinin içinde buldum ben huzuru,<br>
+                        Seninle anladım hayattaki en doğru yolu.<br>
+                        Kalp atışım oldun, her nefesimde sen varsın,<br>
+                        Sen benim dünyamı aydınlatan sonsuz baharsın.<br><br>
+                        Yıldızlar şahidim olsun ki ömrüm boyunca,<br>
+                        Ruhum huzur bulacak sadece senin yanına varınca.<br>
+                        Gel elini ver bana, bir ömür ayrılmayalım,<br>
+                        Bu aşk hikayesini sonsuza dek beraber yazalım... ✨
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <div class="arrow-text">➡️ ➡️ ➡️</div>
+                    <div class="arrow-text">✨ BİZ ✨</div>
+                    <img class="couple-img" src="https://cdn.discordapp.com/attachments/1513237178707087432/1513281071062712460/fotograf.jpg?ex=6a272852&is=6a25d6d2&hm=f23ff06b7c7ac30e7d01d1f2ddba7298c8e765b87104742b3ec5f02a504acb84&" alt="Biz">
+                    <div class="arrow-text">✨ BİZ ✨</div>
+                    <div class="arrow-text">⬅️ ⬅️ ⬅️</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="jumpscare-container">
+        <img id="scary-img" src="https://cdn.discordapp.com/attachments/1513237178707087432/1513277471481532426/e1b.png?ex=6a2724f8&is=6a25d378&hm=46cff11187c8b0e425248033e0815f3e2399c3062e1c61050faf850e3dd67a35&" alt="BOO!">
+    </div>
+
+    <audio id="scream-sound" src="https://cdn.discordapp.com/attachments/1513237178707087432/1513280888400777276/Nightmare_scream_jumpscare_SFX_cut_5sec.mp3?ex=6a272827&is=6a25d6a7&hm=ddeef655a4fef5bb49e0be5359a5ffecea78039d2da7782bf0aabf5b69f18123&" preload="auto"></audio>
+
+    <script>
+        // HAYIR butonunun fare gelince kaçmasını sağlayan kod
+        function escapeButton() {
+            var noBtn = document.getElementById('no-btn');
+            
+            // Ekran sınırlarına göre çılgın gibi kaçırma
+            var randomX = Math.floor(Math.random() * (window.innerWidth - 150));
+            var randomY = Math.floor(Math.random() * (window.innerHeight - 60));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '1000';
+        }
+
+        // EVET butonuna basıldığı saniye patlatır
+        function triggerJumpscare() {
+            document.getElementById('jumpscare-container').style.display = 'block';
+            
+            var audio = document.getElementById('scream-sound');
+            audio.volume = 1.0; 
+            audio.play().catch(function(error) {
+                console.log("Ses oynatılamadı:", error);
+            });
+        }
+    </script>
+
+</body>
+</html>
